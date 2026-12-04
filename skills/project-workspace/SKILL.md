@@ -6,7 +6,10 @@ compatibility: Requires PowerShell 7.6 or newer and a local project root.
 
 # Project workspace
 
-Use the dispatcher under `scripts/` as the single public entrypoint:
+Start routine tasks at the project's known entrypoint. If a Work item or Spec
+path is known, read it directly. Use `discover` only to find relevant assets,
+and `check` when layout, references, or revisions need verification. The
+scripts below are entrypoints for those operations, not a startup checklist:
 
 ```powershell
 pwsh -NoProfile -NonInteractive -File skills/project-workspace/scripts/discover-project-assets.ps1 -ProjectRoot <project-root> -Query <query> -Json

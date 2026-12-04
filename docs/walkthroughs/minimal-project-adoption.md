@@ -86,8 +86,10 @@ four canonical durable asset types are Work, Context, Procedure, and Spec.
 
 ## 3. Discover And Check Project Assets
 
-Before non-trivial work, read root `AGENTS.md`, then use `project-workspace` to
-inspect the workspace without writing:
+Read root `AGENTS.md` first. Start a routine task at its known project
+entrypoint. The commands below illustrate two optional operations: `check` to
+verify the bootstrapped workspace, and `discover` to find assets when their
+paths are not already known:
 
 ```powershell
 pwsh -NoProfile -File <runtime>\skills\project-workspace\scripts\check-project-workspace.ps1 -ProjectRoot <project> -Json

@@ -92,7 +92,7 @@ Spec；`project-workspace` 负责 discover、check、continuity 和 create-spec�
    pwsh -NoProfile -File <runtime>\skills\project-bootstrap\scripts\bootstrap_project.ps1 -ProjectDir <project> -ProjectLanguage zh-CN
    ```
 
-4. 在首次非平凡任务前，用 `project-workspace` 只读发现或检查项目资产：
+4. 初始化后验证工作区时运行 `check`；需要按关键词查找资产时才运行 `discover`。后者可能刷新可重建的 Catalog 缓存：
 
    ```powershell
    pwsh -NoProfile -File <runtime>\skills\project-workspace\scripts\check-project-workspace.ps1 -ProjectRoot <project> -Json
@@ -114,14 +114,15 @@ Profile 生命周期见 [Domain pack governance](docs/domain-pack-governance.md)
 
 ## 4. 日常使用
 
-每次非平凡任务使用同一条短路径：
+先读项目根 `AGENTS.md`。目标和入口已明确时，直接执行任务并按项目要求验证；
+例如常规构建不例行运行工作区命令，也不为流程新建 Work 或 Spec。
 
-1. 从项目根 `AGENTS.md` 读取唯一完整的行为契约。
-2. 用 `project-workspace` 只读 `discover` / `check` 渐进发现 Work、Context、Procedure、Spec 资产。
-3. 对需要跨会话保留目标、非目标、风险与验收的任务，用 `project-workspace create-spec` 在目标
-   项目本地创建 `docs/specs/<slug>/spec.md`。
-4. 实现并运行项目自己的验证。
-5. 在交接或阶段收尾时，用 `project-workspace` 的 Work/Context 连续性操作整理未完成工作与稳定事实。
+- **续接或查找资产**：已有路径时直接读取；否则按需用 `discover` 查找，只打开相关结果。
+  续接未完成的真机任务时，从 Work 和它指向的资料确认验收依据与下一步。
+- **核对工作区**：需要确认布局、引用或 revision 时用 `check`。`check` 严格只读；
+  `discover` 不修改正式资产，但可能刷新可重建的 `.agents/.cache/catalog.json`。
+- **记录持续工作**：仅在需要保留未完成状态时创建或更新 Work；仅在需要持久目标、
+  非目标、风险或验收契约时创建 Spec。长期稳定事实按需记入 Context。
 
 空项目的完整示例见
 [Minimal project adoption walkthrough](docs/walkthroughs/minimal-project-adoption.md)；适配原则见

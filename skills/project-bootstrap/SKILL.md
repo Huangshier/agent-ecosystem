@@ -21,7 +21,9 @@ canonical minimal workspace. The default flow is:
 1. Run `bootstrap_project.ps1` on the target project (see Step 2).
 2. Verify the resulting workspace with
    `skills/project-workspace/scripts/check-project-workspace.ps1` (see
-   Step 3).
+   Step 3). This is a post-bootstrap verification, not a prerequisite for
+   routine tasks in an already initialized project. Use `project-workspace`
+   for on-demand discovery or checks; `discover` may refresh the Catalog.
 
 Do not run `init_hub.ps1`, `check_hub_lock.ps1`, or `memory_upgrade.ps1` as
 part of the active C3.3 default flow. Those tools remain available for the
