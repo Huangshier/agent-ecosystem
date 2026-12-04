@@ -111,8 +111,8 @@ boundary.
    pwsh -NoProfile -File <runtime>\skills\project-bootstrap\scripts\bootstrap_project.ps1 -ProjectDir <project> -ProjectLanguage en
    ```
 
-4. Before the first non-trivial task, discover or check project assets with
-   `project-workspace`:
+4. Use `check` when verifying the bootstrapped workspace. Use `discover` only
+   when you need to find assets; it may refresh the disposable Catalog cache:
 
    ```powershell
    pwsh -NoProfile -File <runtime>\skills\project-workspace\scripts\check-project-workspace.ps1 -ProjectRoot <project> -Json
@@ -140,17 +140,20 @@ lifecycle.
 
 ## 4. Daily Use
 
-Use the same short path for every non-trivial task:
+Read the project's root `AGENTS.md` first. When the goal and entrypoint are
+clear, do the work and use the project's own validation. A routine build does
+not require workspace commands or a new Work item or Spec.
 
-1. Read root `AGENTS.md`, the project's only complete behavior contract.
-2. Use `project-workspace` `discover` / `check` to progressively find Work,
-   Context, Procedure, and Spec assets.
-3. For work that needs durable goals, non-goals, risks, and acceptance across
-   sessions, use `project-workspace create-spec` to create a
-   target-project-local `docs/specs/<slug>/spec.md`.
-4. Implement the change and run the target project's own validation.
-5. At handoff or phase close, use the `project-workspace` Work/Context
-   continuity operations to record unfinished work and stable facts.
+- **Resume work or find assets**: read a known path directly. Otherwise use
+  `discover` as needed and open only relevant results. For unfinished hardware
+  validation, use the Work item and linked evidence to find the acceptance
+  criteria and the next step.
+- **Verify the workspace**: use `check` when layout, references, or revisions
+  need verification. `check` is strictly read-only. `discover` does not modify
+  canonical assets but may refresh `.agents/.cache/catalog.json`.
+- **Record durable information**: create or update Work only when unfinished
+  state needs to persist. Create a Spec only for durable goals, non-goals,
+  risks, or acceptance criteria. Record stable facts in Context as needed.
 
 Follow the [Minimal project adoption walkthrough](docs/walkthroughs/minimal-project-adoption.md)
 for a complete empty-project example, and see [How to adapt](docs/how-to-adapt.md)
